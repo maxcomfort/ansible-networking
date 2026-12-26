@@ -1,0 +1,16 @@
+---
+# ==========================================
+# Connection & Platform Settings
+# ==========================================
+# Executes tasks locally on your machine to send HTTPS API calls to the firewall
+ansible_connection: ansible.builtin.local
+ansible_network_os: paloaltonetworks.panos.panos
+
+# ==========================================
+# Core API Provider Credentials
+# ==========================================
+# These variables map directly to Palo Alto module 'provider' parameters
+provider:
+  ip_address: "{{ ansible_host }}"
+  username: "admin"
+  password: "{{ vaulted_palo_password }}"

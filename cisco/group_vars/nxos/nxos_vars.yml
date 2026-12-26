@@ -1,0 +1,23 @@
+---
+# ==========================================
+# Connection & Platform Settings
+# ==========================================
+# Overrides standard IOS behavior to use Nexus capabilities
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.nxos.nxos
+
+# ==========================================
+# Authentication & Access (SSH)
+# ==========================================
+ansible_user: admin
+ansible_password: "{{ vaulted_nxos_password }}"
+
+# ==========================================
+# Privilege Escalation (NX-OS Roles)
+# ==========================================
+# Note: Nexus switches generally use user roles (e.g., network-admin) 
+# instead of an IOS-style "enable" secret. If your account already 
+# has admin rights upon login, leave these lines out or set become to no.
+ansible_become: no
+# ansible_become_method: enable
+# ansible_become_password: "{{ vaulted_nxos_become_password }}"

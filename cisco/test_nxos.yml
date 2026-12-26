@@ -1,0 +1,25 @@
+---
+- name: Test Connectivity and Gather Cisco NX-OS State
+  hosts: nxos
+  gather_facts: false
+
+  tasks:
+    - name: Verify basic SSH and operational connectivity
+      cisco.nxos.nxos_command:
+        commands:
+          - show version
+          - show interface brief
+      register: nxos_output
+
+    - name: Display Nexus operational status summary
+      ansible.builtin.debug:
+        msg:
+          - "----------------------------------------"
+          - " Nexus Switch Status Output"
+          - "----------------------------------------"
+          - "System Version Info:"
+          - "{{ nxos_output.stdout[0] }}"
+          - "----------------------------------------"
+          - "Interface Brief Snippet:"
+          - "{{ nxos_output.stdout[1] }}"
+          - "----------------------------------------"

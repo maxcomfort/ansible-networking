@@ -1,0 +1,26 @@
+---
+# ==========================================
+# Connection & Platform Settings
+# ==========================================
+# Defines the connection plugin and target network operating system
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+
+# ==========================================
+# Authentication & Access (SSH)
+# ==========================================
+# Standard user credentials for initial SSH connection
+ansible_user: admin
+ansible_password: "{{ vaulted_ansible_password }}"
+
+
+# Port override if your network devices do not use default SSH (22)
+# ansible_port: 22
+
+# ==========================================
+# Privilege Escalation (Enable Mode)
+# ==========================================
+# Settings required to enter 'enable' mode for configuration changes
+ansible_become: true
+ansible_become_method: enable
+ansible_become_password: "{{ vaulted_ansible_become_password }}"

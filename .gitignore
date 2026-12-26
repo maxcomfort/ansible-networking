@@ -1,0 +1,9 @@
+# Local Ansible runtime files
+**/.vpw
+**/ansible.log
+**/device_outputs/
+
+# Local inventory and encrypted credentials
+**/inventory
+**/*_vault.yml
+

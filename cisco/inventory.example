@@ -1,0 +1,5 @@
+[ios]
+ios-example ansible_host=192.0.2.10
+
+[nxos]
+nxos-example ansible_host=192.0.2.20

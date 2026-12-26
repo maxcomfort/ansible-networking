@@ -1,0 +1,11 @@
+---
+collections:
+  # Cisco IOS and Core Network Collections
+  - name: cisco.ios
+    version: 8.0.0  # Lock to your verified version
+  - name: ansible.netcommon
+    version: 6.1.3
+
+  # Cisco NX-OS Collection
+  - name: cisco.nxos
+    version: 8.1.0

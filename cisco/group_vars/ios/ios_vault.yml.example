@@ -1,0 +1,3 @@
+---
+vaulted_ansible_password: "change-me"
+vaulted_ansible_become_password: "change-me"

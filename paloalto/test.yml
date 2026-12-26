@@ -1,0 +1,23 @@
+---
+- name: Test Palo Alto API Connectivity and Status
+  hosts: paloalto
+  gather_facts: false
+
+  tasks:
+    - name: Gather system environment and software details
+      paloaltonetworks.panos.panos_facts:
+        provider: "{{ provider }}"
+      register: firewall_facts
+
+    - name: Display firewall connection status summary
+      ansible.builtin.debug:
+        msg:
+          - "----------------------------------------"
+          - " Firewalls Status Summary"
+          - "----------------------------------------"
+          - "Hostname:      {{ firewall_facts.ansible_facts.panos_system.hostname }}"
+          - "Model:         {{ firewall_facts.ansible_facts.panos_system.model }}"
+          - "PAN-OS Ver:    {{ firewall_facts.ansible_facts.panos_system.sw_version }}"
+          - "Serial Number: {{ firewall_facts.ansible_facts.panos_system.serial }}"
+          - "Uptime:        {{ firewall_facts.ansible_facts.panos_system.uptime }}"
+          - "----------------------------------------"

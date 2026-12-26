@@ -1,0 +1,2 @@
+[paloalto]
+pan-example ansible_host=192.0.2.30
